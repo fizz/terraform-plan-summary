@@ -21,7 +21,7 @@ Each plan job posts its plan as a comment. The action can post it for you:
 
       - run: terraform show -json tfplan > plan.json
 
-      - uses: fizz/terraform-plan-summary@39a771fd3dc49aadf2a06fc1cd3a01062e86608a # v1.3.1
+      - uses: fizz/terraform-plan-summary@6ef2fcd4f0365ca42f0ac43f0a0f1b3c1fba1cfe # v1.3.2
         if: github.event_name == 'pull_request'
         with:
           mode: comment
@@ -48,7 +48,7 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: fizz/terraform-plan-summary@39a771fd3dc49aadf2a06fc1cd3a01062e86608a # v1.3.1
+      - uses: fizz/terraform-plan-summary@6ef2fcd4f0365ca42f0ac43f0a0f1b3c1fba1cfe # v1.3.2
         with:
           mode: pending
 
@@ -64,7 +64,7 @@ jobs:
     if: always() && github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: fizz/terraform-plan-summary@39a771fd3dc49aadf2a06fc1cd3a01062e86608a # v1.3.1
+      - uses: fizz/terraform-plan-summary@6ef2fcd4f0365ca42f0ac43f0a0f1b3c1fba1cfe # v1.3.2
 ```
 
 `if: always()` is necessary. Without it, one failed plan skips the summary, and the failure is the row people most need to see.
